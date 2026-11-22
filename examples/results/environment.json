@@ -1,0 +1,7 @@
+{
+  "generated_utc": "2026-10-24T12:39:38.386545+00:00",
+  "python": "3.12.14",
+  "system": "Linux-6.18.55-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "method": "One warm-up; three repetitions; perf_counter; algorithm-only, excluding I/O. Fixed ASCII sample. Public demo configuration as documented in README."
+}

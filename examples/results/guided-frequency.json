@@ -1,0 +1,11 @@
+{
+  "sample": "campus",
+  "accuracy": 100.0,
+  "letter_accuracy": 100.0,
+  "attack_ms": 13.036857999395579,
+  "exact": true,
+  "attempts": 130,
+  "characters": 1400,
+  "key_length": 5,
+  "assumptions": "English ASCII-letter Vigenere; exact key length supplied. No original text or secret key is passed to the attacker. The evaluator reveals the answer only after the attempt. Spaces and punctuation remain unchanged and count in character accuracy."
+}

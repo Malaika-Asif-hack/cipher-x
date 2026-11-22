@@ -1,0 +1,351 @@
+{
+  "encrypt_ms": 0.06619099985982757,
+  "decrypt_ms": 0.06464400030381512,
+  "sha256": "05cb3a55dc23a0c2214f4b6a8bf7672c83d68f979a15ebf9eb797e9b925dfa8d",
+  "recovered_sha256": "05cb3a55dc23a0c2214f4b6a8bf7672c83d68f979a15ebf9eb797e9b925dfa8d",
+  "verified": true,
+  "statistics": {
+    "Plaintext": {
+      "length": 271,
+      "letters": 220,
+      "entropy": 4.065648047269166,
+      "ic": 0.06737235367372353,
+      "frequencies": [
+        15,
+        2,
+        13,
+        7,
+        28,
+        5,
+        0,
+        8,
+        15,
+        0,
+        2,
+        9,
+        5,
+        16,
+        18,
+        3,
+        1,
+        16,
+        15,
+        26,
+        4,
+        2,
+        2,
+        2,
+        6,
+        0
+      ],
+      "repeated_trigrams": [
+        {
+          "sequence": "THE",
+          "count": 4
+        },
+        {
+          "sequence": "TIO",
+          "count": 4
+        },
+        {
+          "sequence": "ION",
+          "count": 4
+        },
+        {
+          "sequence": "ONA",
+          "count": 3
+        },
+        {
+          "sequence": "ERE",
+          "count": 2
+        },
+        {
+          "sequence": "RES",
+          "count": 2
+        },
+        {
+          "sequence": "ESE",
+          "count": 2
+        },
+        {
+          "sequence": "SEA",
+          "count": 2
+        }
+      ],
+      "periodicity": [
+        {
+          "lag": 1,
+          "matches": 0.0319634703196347
+        },
+        {
+          "lag": 2,
+          "matches": 0.03669724770642202
+        },
+        {
+          "lag": 3,
+          "matches": 0.06451612903225806
+        },
+        {
+          "lag": 4,
+          "matches": 0.06018518518518518
+        },
+        {
+          "lag": 5,
+          "matches": 0.05581395348837209
+        },
+        {
+          "lag": 6,
+          "matches": 0.06542056074766354
+        },
+        {
+          "lag": 7,
+          "matches": 0.08450704225352113
+        },
+        {
+          "lag": 8,
+          "matches": 0.07075471698113207
+        },
+        {
+          "lag": 9,
+          "matches": 0.052132701421800945
+        },
+        {
+          "lag": 10,
+          "matches": 0.1
+        },
+        {
+          "lag": 11,
+          "matches": 0.07655502392344497
+        },
+        {
+          "lag": 12,
+          "matches": 0.10096153846153846
+        }
+      ]
+    },
+    "Vigenere stage": {
+      "length": 271,
+      "letters": 220,
+      "entropy": 4.578282726181017,
+      "ic": 0.04043171440431714,
+      "frequencies": [
+        8,
+        7,
+        10,
+        7,
+        17,
+        12,
+        13,
+        9,
+        8,
+        5,
+        2,
+        6,
+        7,
+        8,
+        7,
+        9,
+        11,
+        9,
+        14,
+        5,
+        8,
+        11,
+        4,
+        7,
+        3,
+        13
+      ],
+      "repeated_trigrams": [
+        {
+          "sequence": "UJR",
+          "count": 2
+        },
+        {
+          "sequence": "JRC",
+          "count": 2
+        },
+        {
+          "sequence": "GTS",
+          "count": 2
+        },
+        {
+          "sequence": "TSZ",
+          "count": 2
+        },
+        {
+          "sequence": "SZO",
+          "count": 2
+        },
+        {
+          "sequence": "HUP",
+          "count": 2
+        },
+        {
+          "sequence": "UPJ",
+          "count": 2
+        },
+        {
+          "sequence": "HVZ",
+          "count": 2
+        }
+      ],
+      "periodicity": [
+        {
+          "lag": 1,
+          "matches": 0.0365296803652968
+        },
+        {
+          "lag": 2,
+          "matches": 0.045871559633027525
+        },
+        {
+          "lag": 3,
+          "matches": 0.05069124423963134
+        },
+        {
+          "lag": 4,
+          "matches": 0.027777777777777776
+        },
+        {
+          "lag": 5,
+          "matches": 0.05581395348837209
+        },
+        {
+          "lag": 6,
+          "matches": 0.03271028037383177
+        },
+        {
+          "lag": 7,
+          "matches": 0.03755868544600939
+        },
+        {
+          "lag": 8,
+          "matches": 0.04716981132075472
+        },
+        {
+          "lag": 9,
+          "matches": 0.037914691943127965
+        },
+        {
+          "lag": 10,
+          "matches": 0.1
+        },
+        {
+          "lag": 11,
+          "matches": 0.03349282296650718
+        },
+        {
+          "lag": 12,
+          "matches": 0.02403846153846154
+        }
+      ]
+    },
+    "Final ciphertext": {
+      "length": 271,
+      "letters": 220,
+      "entropy": 4.578282726181017,
+      "ic": 0.04043171440431714,
+      "frequencies": [
+        8,
+        7,
+        10,
+        7,
+        17,
+        12,
+        13,
+        9,
+        8,
+        5,
+        2,
+        6,
+        7,
+        8,
+        7,
+        9,
+        11,
+        9,
+        14,
+        5,
+        8,
+        11,
+        4,
+        7,
+        3,
+        13
+      ],
+      "repeated_trigrams": [
+        {
+          "sequence": "AHS",
+          "count": 2
+        },
+        {
+          "sequence": "FZE",
+          "count": 2
+        },
+        {
+          "sequence": "BCG",
+          "count": 2
+        }
+      ],
+      "periodicity": [
+        {
+          "lag": 1,
+          "matches": 0.0502283105022831
+        },
+        {
+          "lag": 2,
+          "matches": 0.05963302752293578
+        },
+        {
+          "lag": 3,
+          "matches": 0.055299539170506916
+        },
+        {
+          "lag": 4,
+          "matches": 0.023148148148148147
+        },
+        {
+          "lag": 5,
+          "matches": 0.03255813953488372
+        },
+        {
+          "lag": 6,
+          "matches": 0.04205607476635514
+        },
+        {
+          "lag": 7,
+          "matches": 0.03286384976525822
+        },
+        {
+          "lag": 8,
+          "matches": 0.0330188679245283
+        },
+        {
+          "lag": 9,
+          "matches": 0.02843601895734597
+        },
+        {
+          "lag": 10,
+          "matches": 0.05238095238095238
+        },
+        {
+          "lag": 11,
+          "matches": 0.05263157894736842
+        },
+        {
+          "lag": 12,
+          "matches": 0.04326923076923077
+        }
+      ]
+    }
+  },
+  "avalanche": {
+    "changed_characters": 1,
+    "changed_bits": 2,
+    "bit_percent": 0.09225092250922509,
+    "input_changed": true
+  },
+  "warnings": [],
+  "input_bytes": 271
+}

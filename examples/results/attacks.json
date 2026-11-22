@@ -1,0 +1,60 @@
+{
+  "rows": [
+    {
+      "mode": "vigenere",
+      "success_rate": 100.0,
+      "accuracy": 100.0,
+      "attack_ms": 0.22765947220351437,
+      "ambiguous_rate": 0.0,
+      "search_space": 3,
+      "attempts": 3,
+      "coverage": 100.0,
+      "cases": 36,
+      "successes": 36,
+      "baseline": 33.333333333333336
+    },
+    {
+      "mode": "columnar",
+      "success_rate": 0.0,
+      "accuracy": 0.0,
+      "attack_ms": 0.10611516673482886,
+      "ambiguous_rate": 100.0,
+      "search_space": 2,
+      "attempts": 2,
+      "coverage": 100.0,
+      "cases": 24,
+      "successes": 0,
+      "baseline": 50.0
+    },
+    {
+      "mode": "hybrid",
+      "success_rate": 0.0,
+      "accuracy": 0.0,
+      "attack_ms": 0.5842461250722408,
+      "ambiguous_rate": 100.0,
+      "search_space": 6,
+      "attempts": 6,
+      "coverage": 100.0,
+      "cases": 72,
+      "successes": 0,
+      "baseline": 16.666666666666668
+    },
+    {
+      "mode": "double",
+      "success_rate": 0.0,
+      "accuracy": 0.0,
+      "attack_ms": 1.8824725463286154,
+      "ambiguous_rate": 100.0,
+      "search_space": 36,
+      "attempts": 12,
+      "coverage": 33.333333333333336,
+      "cases": 432,
+      "successes": 0,
+      "baseline": 2.7777777777777777
+    }
+  ],
+  "budget": 12,
+  "cases": "12 passages \u00d7 every domain key",
+  "seed": "none (balanced enumeration)",
+  "method": "English letter chi-square ranks a published tiny domain: Vigenere {A,B,C}, columnar {AB,BA}; double uses both domains twice. All domain keys are evaluated equally across 12 distinct English passages. Equal-score candidates with different plaintexts cause abstention (zero success and zero character recovery). Coverage counts key configurations, not distinct transformations. The baseline is a uniformly random guess of the exact key configuration; equivalent configurations can produce the same plaintext. No security-strength percentage is inferred."
+}
