@@ -1,0 +1,14 @@
+# Local environments and generated files
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+.DS_Store
+instance/*
+!instance/.gitkeep
+*.sqlite3
+*.sqlite3-*
+*.key
+order-secrets.json
