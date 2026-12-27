@@ -4,7 +4,7 @@ Crypto-agile, tamper-evident secure orders for small online sellers.
 
 COMSATS University Islamabad — Introduction to Cybersecurity (CYC205)
 
-![CIPHER-X security command center](screenshots/dashboard-2-owner.png)
+![CIPHER-X security command center](screenshots/portfolio/02_CIPHER-X_Security_Command_Center.png)
 
 > Academic cybersecurity prototype for authorized, local demonstrations. Not intended for real payment processing.
 
@@ -67,6 +67,12 @@ For Ali's Rs. 7,700 walkthrough add one notebook and one headphones item. Use th
 - Hero banner: 9 additional automated tests (the pieces fit the picture and do not overlap, the arrows connect laptop, message and server, arcs end on nodes, one packet per arc, chart numbers are the English letter frequencies, only transform/opacity/dash-offset are animated, reduced-motion block, same-site assets only) and 35 real-Chrome checks, `scripts/hero_browser_validation.py`.
 - Command Center and theme: 12 additional automated tests (every previous element id kept, no inline script/style, CSP unchanged, no audit write while polling, role-by-role endpoint access, generated classical theme up to date), 54 Node checks of the score/alert logic (15 of 15 deliberate faults caught) and 46 real-Chrome checks, `scripts/dashboard_browser_validation.py`: numbers equal the API, a key migration raises the score by its 20-point weight, a tampered audit record turns the dashboard red, phone/tablet layouts, reduced motion, WCAG AA text contrast on all 18 pages. Full suite: 190 passed.
 - Real Chromium desktop/mobile validation, actual screenshots, five-algorithm timing CSV/JSON and charts are included. No results are invented or presented as production accuracy.
+
+## Portfolio validation (27 December 2026)
+
+The supported selection returned 244 passing tests and two initial failures; both failed cases passed their focused reruns after restoring the source packaging utility and limiting OCR worker threads. Twelve tests were deselected by the documented supported selection. The entire selection was not rerun after those focused corrections.
+
+Three completed browser suites passed **138/138 checks** (landing page 35, command center 46, CipherSearch 57). A separate live workflow on six synthetic orders verified encrypted order search, receipt triage, signed audit checkpoints and migration of 30 key envelopes. See [validation evidence](results/portfolio-validation.json) and [live screenshots](screenshots/portfolio/). The broader browser workflow was not rerun in full after the OCR environment fix.
 
 ## Reproduce checks
 

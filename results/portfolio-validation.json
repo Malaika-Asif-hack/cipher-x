@@ -1,0 +1,56 @@
+{
+  "validation_date": "2026-12-27",
+  "environment": {
+    "python": "3.12.16",
+    "chromium": "158.0.8127.0",
+    "tesseract": "5.5.0",
+    "dependencies": "requirements.txt and requirements-dev.txt pinned versions installed"
+  },
+  "automated_tests": {
+    "initial_supported_selection": {
+      "passed": 244,
+      "failed": 2,
+      "deselected": 12
+    },
+    "focused_retest_after_corrections": {
+      "passed": 2,
+      "failed": 0
+    },
+    "note": "The complete selection was not rerun after the focused corrections."
+  },
+  "browser_suites": {
+    "landing": {
+      "passed": 35,
+      "total": 35
+    },
+    "command_center": {
+      "passed": 46,
+      "total": 46
+    },
+    "ciphersearch": {
+      "passed": 57,
+      "total": 57
+    }
+  },
+  "public_document_downloads": {
+    "passed": 3,
+    "total": 3
+  },
+  "portfolio_smoke_run": {
+    "passed": true,
+    "orders": 6,
+    "flagged_receipts": 2,
+    "hybrid_envelopes_migrated": 30,
+    "signed_checkpoint_verified": true,
+    "encrypted_search_verified": true,
+    "screenshots": [
+      "01_CIPHER-X_Landing.png",
+      "02_CIPHER-X_Security_Command_Center.png",
+      "03_CIPHER-X_Encrypted_Search.png",
+      "04_CIPHER-X_FraudShield.png",
+      "05_CIPHER-X_Audit_Transparency.png",
+      "06_CIPHER-X_Post_Quantum_Key_Management.png"
+    ]
+  },
+  "scope_note": "The broader browser workflow stopped on an OCR timeout before thread limiting was applied; focused OCR validation and the portfolio smoke workflow passed afterward. Fictional demonstration data only."
+}
