@@ -1,0 +1,9 @@
+{
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "architecture": "AMD64",
+  "inputs_sha256": {
+    "CIPHER-X_End-Semester_Project_Report.docx": "e0ace0f77446fa32fa67f7aa8a4ca71d752b7fe6dac1dbeb696ddad3cbbf1b7a",
+    "LABMID-CIPHER-X (1).zip": "ec18a96618f63df9372e5597dd0f8176585186a22c92bfbd5d968560a31f04ef"
+  }
+}

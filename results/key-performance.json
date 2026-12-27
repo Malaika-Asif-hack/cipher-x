@@ -1,0 +1,52 @@
+{
+  "x25519_key_generation": {
+    "mean_ms": 0.0540500006172806,
+    "minimum_ms": 0.051999930292367935,
+    "maximum_ms": 0.0844000605866313,
+    "repeats": 100
+  },
+  "mlkem_key_generation": {
+    "mean_ms": 0.11390199884772301,
+    "minimum_ms": 0.08409994188696146,
+    "maximum_ms": 0.2983000595122576,
+    "repeats": 100
+  },
+  "x25519_public_key_bytes": 32,
+  "mlkem_public_key_bytes": 1184,
+  "hybrid_public_material_bytes": 1216,
+  "mlkem_ciphertext_bytes": 1088,
+  "suites": [
+    {
+      "suite": "X25519-HKDF-SHA256-AES256GCM-v1",
+      "wrap": {
+        "mean_ms": 0.20703999791294336,
+        "minimum_ms": 0.166199984960258,
+        "maximum_ms": 0.46989996917545795,
+        "repeats": 100
+      },
+      "unwrap": {
+        "mean_ms": 0.1495349989272654,
+        "minimum_ms": 0.11330004781484604,
+        "maximum_ms": 0.39389997255057096,
+        "repeats": 100
+      },
+      "serialized_envelope_bytes": 285
+    },
+    {
+      "suite": "X25519-MLKEM768-HKDF-SHA256-AES256GCM-v1",
+      "wrap": {
+        "mean_ms": 0.41281100013293326,
+        "minimum_ms": 0.30750001315027475,
+        "maximum_ms": 0.8248999947682023,
+        "repeats": 100
+      },
+      "unwrap": {
+        "mean_ms": 0.374818000709638,
+        "minimum_ms": 0.28469995595514774,
+        "maximum_ms": 0.7671000203117728,
+        "repeats": 100
+      },
+      "serialized_envelope_bytes": 1755
+    }
+  ]
+}

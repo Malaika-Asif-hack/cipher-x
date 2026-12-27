@@ -1,0 +1,36 @@
+{
+  "orders": 1000,
+  "envelopes": 4000,
+  "recipient_key_generation_ms": 15.173099935054779,
+  "order_creation_ms": 986.7314000148326,
+  "migration_and_recovery_ms": 5171.058799955063,
+  "x25519_public_key_bytes": 32,
+  "mlkem_public_key_bytes": 1184,
+  "mlkem_ciphertext_bytes": 1088,
+  "audit": [
+    {
+      "records": 100,
+      "generation_ms": 1.25039997510612,
+      "verification_ms": 1.1862999526783824,
+      "detected": {
+        "modify": true,
+        "delete": true,
+        "reorder": true,
+        "truncate": true
+      },
+      "storage_bytes": 26183
+    },
+    {
+      "records": 1000,
+      "generation_ms": 23.82300002500415,
+      "verification_ms": 13.596099917776883,
+      "detected": {
+        "modify": true,
+        "delete": true,
+        "reorder": true,
+        "truncate": true
+      },
+      "storage_bytes": 263784
+    }
+  ]
+}

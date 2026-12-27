@@ -1,0 +1,34 @@
+{
+  "dataset_images": 200,
+  "source_groups": 40,
+  "tuning_groups": 12,
+  "evaluation_groups": 28,
+  "evaluation_queries": 140,
+  "threshold": 2,
+  "split_rule": "source groups 0\u201311 tuning; 12\u201339 evaluation; no shared source receipt",
+  "sha256": {
+    "tp": 28,
+    "tn": 28,
+    "fp": 0,
+    "fn": 84,
+    "precision": 1.0,
+    "recall": 0.25,
+    "f1": 0.4,
+    "false_positive_rate": 0.0
+  },
+  "phash": {
+    "tp": 112,
+    "tn": 13,
+    "fp": 15,
+    "fn": 0,
+    "precision": 0.8818897637795275,
+    "recall": 1.0,
+    "f1": 0.9372384937238494,
+    "false_positive_rate": 0.5357142857142857
+  },
+  "ocr_amount_correct": 140,
+  "ocr_transaction_correct": 140,
+  "average_processing_ms": 435.6766857057145,
+  "limitations": "Synthetic provider-like templates only. Similarity positive means source-derived copy, not confirmed fraud. Reference sources are available for matching, never shared across tuning/evaluation. OCR evaluated independently of duplicate scores.",
+  "ocr_evaluated": 140
+}

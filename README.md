@@ -1,127 +1,95 @@
-# CIPHER-X
-### A working shopping portal and a guided classical cryptography lab
+# CIPHER-X 3.0
 
-Python / Flask / SQLite. Implements **Vigenère → Columnar Transposition**, single modes and double hybrid, exact UTF-8 file recovery, an authenticated order vault, measured statistics, real frequency analysis and PDF evidence.
+Crypto-Agile, Tamper-Evident Secure Orders for Small Online Sellers
 
-**New in v2:** guided attack replay, circular recovery meters, character-by-character result highlighting, visual frequency invariants, balanced comparison experiments, clearer mode-specific controls, server-managed shop keys, authenticated new order records, file-reference verification and input validation fixes.
+COMSATS University Islamabad — Introduction to Cybersecurity (CYC205)
+
+![CIPHER-X security command center](screenshots/dashboard-2-owner.png)
+
+> Academic cybersecurity prototype for authorized, local demonstrations. Not intended for real payment processing.
 
 ## Run on Windows
 
-1. Open the repository folder containing `app.py`.
-2. Right-click that folder → **Open in Integrated Terminal**.
-3. Run one command at a time:
+Tested with Python 3.14 on 64-bit Windows. From this directory in PowerShell:
 
 ```powershell
-py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe app.py
+./Setup-Final.ps1
+./Launch-Final.ps1
 ```
 
-4. Open **http://127.0.0.1:5000** in your browser. Keep the terminal open.
-5. Stop with **Ctrl+C**. Next time, only run the final command.
+Open **http://localhost:5000/secure** (use the name `localhost`; passkeys do not work on a bare IP address). Under Role accounts initialize owner with a new local password, then create courier/accountant/auditor accounts. No fixed runtime password or private keys are distributed. The server is localhost-only, debug disabled. The original workspace remains at `/`; its storefront also creates modern AES-GCM records.
 
-Python 3.11 or newer is required. If `py` is unavailable, try `python`. You do not need Node.js, a paid service, an API key or Shopify. Internet is required to install dependencies; the interface works offline afterward.
+Setup installs pinned Python dependencies in `.venv`. If local OCR is missing, it downloads the pinned Tesseract runtime and English model, verifies their SHA-256 values, and extracts them with the supplied licensed 7-Zip helper. It does not execute an installer or change a system installation. Internet access is required for first setup; OCR itself runs offline afterwards. You may instead set `CIPHERX_TESSERACT` to an independently installed executable.
 
-The app creates demo storage and signing keys locally in `instance/` on first run. See [the upgrade notes](docs/UPGRADE.md) if you already have a local v1 instance.
+## Integrated behavior
 
-macOS/Linux:
+- Receipt triage uses SHA-256, 64-bit pHash/Hamming distance, local OCR, amount comparison and reused transaction IDs. Warnings are advisory; duplicates are consistently stored as flagged submissions.
+- New orders use separate fresh AES-256-GCM delivery/payment keys and authenticated order/compartment metadata. Receipt bytes and analysis are encrypted. Full card numbers/CVVs are never stored.
+- Owner can recover both compartments; courier delivery; accountant payment/receipts; auditor audit history only. Backend checks reject forbidden requests. Manual payment decisions require review acknowledgment.
+- Key inventory and owner-only transactional migration use real X25519/ML-KEM-768 library operations. Envelopes, including receipt analysis, migrate while payload ciphertext remains unchanged.
+- Chained HMAC audit records and a separately stored authenticated checkpoint support verification and block writes on contradictory history. Isolated AES/audit labs modify synthetic copies only.
+- **Passkeys (WebAuthn/FIDO2):** phishing-resistant, username-less sign-in with PIN/biometric verification. Accounts can become passkey-only, so a stolen password alone no longer opens them; owners must hold two passkeys, and the owner can revoke a lost device. Every passkey event is in the audit chain. See `docs/PASSKEYS.md`.
+- **Transparency log:** every audit record is also a leaf of an RFC 9162 Merkle tree with Ed25519-signed checkpoints, inclusion proofs and consistency proofs. The auditor's browser verifies them with the public key and exposes a host that rewrites and re-signs history, because the auditor's earlier saved checkpoint no longer fits. See `docs/TRANSPARENCY_LOG.md`.
+- **CipherSearch (searchable encryption):** staff can find an encrypted order by exact customer name, phone number, e-mail address, order ID or wallet transaction ID without decrypting the database. Each searchable value also gets an HMAC-SHA256 blind-index token (HKDF-derived per-field keys from a separate, versioned `search-keys.json`); a search looks the token up, checks the role, then decrypts only the matching record with the existing AES-256-GCM code. The index table holds tokens and random handles, never a name, phone number or order ID; audit entries never hold a term or a token. Owner tools index existing orders and rotate the key (full re-index, old key destroyed). The panel is at the top of the Secure order vault. See `docs/CIPHERSEARCH.md`.
+- **Feature atlas (frontend only):** the "Distinctive features — where to find them" panel on the classical page is now a grid of 15 animated cards, one for every feature of CIPHER-X 3.0 (9 in the secure workspace, 6 in the classical lab). Each card has its own small drawing, says where the feature lives and opens it; chips filter by workspace. Drawings run only while on screen and stop for users who prefer reduced motion. Files: `static/feature-atlas.css`, `static/feature-atlas.js`, the panel in `templates/index.html`.
+- **Security Command Center and emerald theme (frontend only):** the Overview page shows a live protection score, a five-axis coverage radar, audit activity, key-suite mix, the newest hash-chain records, security alerts and sign-in activity. Every number is read from existing endpoints for the signed-in role; owner-only data shows `n/a` to other roles, and nothing is simulated. A dark-emerald design system (CSS tokens, motion with a reduced-motion fallback, self-hosted Inter) now covers every page, including the classical workspace. See `docs/UI_THEME.md`.
+- **Animated hero banner (classical page `/`):** replaces the old text block (big heading, copy and two buttons) and fills the top of the page across its whole width: a dotted world map with travelling packets between nodes, a phone with a drawing line chart, a laptop → encrypted message → server flow and a letter-frequency chart that flattens after encryption. The page keeps its heading for screen readers (visually hidden). On phones the banner shows its middle part at a readable size. Pure decoration (no live data), CSS-only animation, a still picture for reduced-motion users. See `docs/UI_THEME.md`.
+- **Overview strip on the classical page:** the three midterm boxes (cipher modes, SHA-256, "measured") now read as the six things CIPHER-X 3.0 is built from: AES-256-GCM, X25519 + ML-KEM-768 key envelopes, passkeys, the HMAC audit chain, the Merkle/Ed25519 transparency log and FraudShield receipt checks, with a link to the secure workspace. `tests/test_overview_strip.py` ties every claim to the source file that implements it.
+- Original classical encryption/decryption, file and image recovery, original products, legacy recovery and supported benchmark workflows remain available. See `docs/BASELINE_AND_REGRESSION.md` for the explicit legacy test configuration.
 
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python app.py
-```
+For Ali's Rs. 7,700 walkthrough add one notebook and one headphones item. Use the four `source-00-*` fictional receipt images described in `docs/DEMONSTRATION_GUIDE.md`.
 
-## Additional guides
+## Verified evidence
 
-- [Checkout and receipt review](docs/WALLET_AND_FEATURE_GUIDE.md)
-- [Checkout, image recovery and release notes](docs/NEW_FEATURES.md)
+- Supported automated selection: **86 passed; 11 deselected**. Exact latest time is in `results/final-tests.txt` and JUnit XML.
+- Receipt dataset: 200 images, 40 source groups; 12 groups tune the threshold and 28 groups supply 140 held-out queries. SHA-256 recall: 25%. pHash recall: 100%, with **53.6% false-positive rate** on similar independent templates. Both OCR fields were correct on 140/140 held-out synthetic English images.
+- Transactional SQLite migration: 1,000 orders / 4,000 envelopes; about 4.22 seconds in the saved run. Recovery verified for all 1,000; payload ciphertext unchanged.
+- Audit trials: 100 and 1,000 events; modification, deletion, reordering and checkpoint-contradicting truncation detected in the exercised cases.
+- Passkeys: 39 additional automated tests (software authenticator, mutation-checked) and 16 real-Chrome checks with a virtual authenticator, `scripts/passkey_browser_validation.py`; the full suite passes together. Verified without a physical security key.
+- Transparency log: 30 additional automated tests (published Merkle vectors, exhaustive proofs for tree sizes 1–40, host-compromise and rollback attacks, Node cross-check of the browser verifier; 26 of 27 mutations caught, the survivor is an equivalent mutant) and 20 real-Chrome checks, `scripts/transparency_browser_validation.py`. Full suite: 166 passed. The saved-checkpoint defence needs the auditor to have saved a checkpoint earlier; the log key is host-held.
+- CipherSearch: 53 additional automated tests (token construction checked against an independent HMAC-SHA256/HKDF implementation, a plaintext scan of the blind-index table and the SQLite file, only the matching record decrypted, role matrix for every field, audit trail free of terms and tokens, tampered index and ciphertext, migration, key rotation, crash recovery, missing and corrupt key file), 24 of 24 deliberate faults caught by `scripts/cipher_search_mutation_check.py`, 57 real-Chrome checks, `scripts/cipher_search_browser_validation.py`, and a real-search walkthrough, `scripts/cipher_search_demo.py` (output saved in `docs/cipher-search-demo-output.txt`).
+- Feature atlas: 15 additional automated tests (every card links to a page that exists, every claim is tied to the code that implements it, no inline style or script, motion optional), 10 of 10 deliberate faults caught by `scripts/feature_atlas_mutation_check.py`, and 50 real-Chrome checks in `scripts/feature_atlas_browser_validation.py` (animations run only on screen, filters, all 15 links, keyboard, contrast, tablet and phone, reduced motion).
+- Hero banner: 9 additional automated tests (the pieces fit the picture and do not overlap, the arrows connect laptop, message and server, arcs end on nodes, one packet per arc, chart numbers are the English letter frequencies, only transform/opacity/dash-offset are animated, reduced-motion block, same-site assets only) and 35 real-Chrome checks, `scripts/hero_browser_validation.py`.
+- Command Center and theme: 12 additional automated tests (every previous element id kept, no inline script/style, CSP unchanged, no audit write while polling, role-by-role endpoint access, generated classical theme up to date), 54 Node checks of the score/alert logic (15 of 15 deliberate faults caught) and 46 real-Chrome checks, `scripts/dashboard_browser_validation.py`: numbers equal the API, a key migration raises the score by its 20-point weight, a tampered audit record turns the dashboard red, phone/tablet layouts, reduced motion, WCAG AA text contrast on all 18 pages. Full suite: 190 passed.
+- Real Chromium desktop/mobile validation, actual screenshots, five-algorithm timing CSV/JSON and charts are included. No results are invented or presented as production accuracy.
 
-## Start with the new visual lab
-
-Open **Security experiments → Learn step by step**.
-
-1. Keep **Campus** and **Long passage** selected. Click **Try to recover the message**.
-2. Two circular meters show **character recovery** and **ASCII-letter recovery**. Timing is an actual backend measurement.
-3. Click **Next step** to inspect ciphertext, letter groups and candidate shifts. Lower chi-square means closer to English letter frequencies; it is not a probability or confidence percentage.
-4. The replay reveals each candidate key letter. At the end, the evaluator reveals the real key and checks the result. The attacker function itself receives only ciphertext and the supplied key length.
-5. Scroll down to the recovered message. Correct and different characters are marked; use **Show original message** to compare.
-6. Try **Delivery → Short passage** for a measured partial-recovery example. Success is not guaranteed.
-7. **What patterns survive?** displays matching frequency bars and meters for preserved letter counts and changed output positions.
-8. **Compare modes** uses balanced tiny-domain experiments. The cards show exact recovery, character recovery, search coverage, inconclusive rate and execution time. A zero result with ambiguity means this scorer cannot decide; it does not mean the cipher is secure.
-
-The teaching replay happens **after** the computation. Its animation time is not attack execution time. There is no fabricated progress percentage or security-strength score.
-
-## Try the complete shop workflow
-
-1. Open **Demo storefront**, add products, enter a fictional note and submit.
-2. The server calculates prices, applies its configured encryption mode and stores ciphertext. Shoppers never enter encryption keys.
-3. Open **Order vault**. On first use, choose an administrator password of at least 12 characters. No preset password exists.
-4. Click **Authenticate & recover order**. New records are MAC-checked before decryption and checked against a keyed plaintext reference afterward.
-5. In **Shop encryption settings**, change the mode for future orders. Existing records keep their original mode. Studio experiments do not change shop settings.
-
-New order cipher keys and MAC secrets are generated locally and kept in `instance/order-secrets.json`, outside SQLite. They are not included in exports or this ZIP. Preserve your entire `instance/` folder if you want to keep existing orders recoverable.
-
-**Legacy orders:** databases from v1 are migrated without deleting records. Their original keys must still be supplied through the studio, and they remain explicitly labeled as legacy and unauthenticated. They retain the older unkeyed reference-hash limitations; they are not silently relabeled as protected v2 records. A separate local migration allowlist prevents newly created records from being downgraded simply by removing their MAC column.
-
-## Text studio, files, reports and performance
-
-- Choose a mode; only its required keys are shown and validated. Studio public example keys are `LEMON` / `ZEBRAS`, with `ORANGE` / `CIPHER` for round two.
-- **Encrypt & analyze** shows real stage statistics, timing, SHA-256 round-trip verification, repeated trigrams, periodicity and a first-round columnar matrix for hybrid modes.
-- Changes to input, keys or mode mark results as outdated and disable PDF export until refreshed.
-- Raw text decryption is unverified without a trusted original. For files, encrypt/decrypt with the same settings and use **Verify that a recovered file matches your original** to compare exact bytes.
-- UTF-8 files up to 1 MB are supported. BOM, CRLF, tabs, NUL, Urdu and emoji round-trip exactly through the file endpoint.
-- **Performance** compares all four modes with independent public demo keys. It measures 1 KB, 10 KB, 100 KB and 1 MB with one warm-up and three repetitions. CSV is downloadable. Timings exclude HTTP and file I/O; file processing reports read/decode, algorithm and encoding separately.
-- **PDF report** recomputes evidence from the analyzed configuration, adds the balanced comparison and quick public-key benchmarks, and excludes input text and secret keys.
-- **Image & byte lab** is a separate modulo-256 experimental extension, using the first studio key pair. Encrypt an image/file to `.cxbytes`, then select that container to recover bytes. Rename the recovered `.bin` to its original extension. The grayscale preview is generated from ciphertext bytes, not an encrypted valid PNG/JPG.
-
-## Scientific methodology
-
-**Guided frequency attack:** known key length is explicitly supplied. The attacker groups the ASCII-letter ciphertext stream by key position and tests all 26 Caesar shifts for each group using English chi-square. The best shift in each group forms a candidate key. No secret key or original text is supplied to `recover_vigenere`. The evaluator alone measures correctness. Short samples and unusual language can lead to wrong guesses. This is a limited instructional attack, not an advanced cryptanalysis toolkit.
-
-**Mode comparison:** the published domains are Vigenère `{A,B,C}` and columnar `{AB,BA}`, repeated across two rounds for double hybrid. Every domain key is evaluated against each of 12 distinct English passages: 36 / 24 / 72 / 432 cases for Vigenère / columnar / hybrid / double. The chosen budget bounds guesses per case. There are no random draws deciding which keys are used. Candidates with the same best score but different recovered texts cause abstention. Abstentions count as zero exact success and zero character recovery, and their rate is shown separately. Search coverage counts key configurations, not distinct transformations; some configurations can be equivalent. These are fixed-corpus observations, not population estimates or a security ranking.
-
-**Statistics:** frequency, entropy, index of coincidence, repeated trigrams and lag evidence use the case-folded ASCII-letter stream. Nonletters are excluded from statistics but retained in encryption. Columnar transposition preserves the input's complete character multiset, so its single-letter frequencies, entropy and coincidence are invariant. Entropy is bits per ASCII letter. Empty input has zero entropy and coincidence; fewer than two letters gives zero coincidence.
-
-## Cipher conventions
-
-- Vigenère shifts ASCII A–Z/a–z modulo 26, preserving case. All other characters are unchanged and do not advance the key.
-- Columnar transposition rearranges all Unicode characters (or all bytes in byte mode), uses ragged rows without padding, sorts uppercase key letters and breaks duplicates by original position.
-- Text keys are 1–64 ASCII letters. Weak zero-shift and one-column configurations get explanatory warnings; intentional educational experiments are allowed.
-- Hybrid: V1 → C1; double: V1 → C1 → V2 → C2. Decryption reverses every stage in reverse order. More rounds do not imply proportionally greater security.
-- Byte variant: repeated ASCII key-byte addition modulo 256, then byte transposition. It supports one hybrid round and is separate from standard text Vigenère.
-
-## Tests and reproducible evidence
+## Reproduce checks
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-.\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe run_experiments.py
+./.venv/Scripts/python.exe -m pip install -r requirements-dev.txt
+./scripts/run_supported_tests.ps1
+./scripts/run_evaluations.ps1
+./.venv/Scripts/python.exe -m playwright install chromium
+./.venv/Scripts/python.exe scripts/browser_validation.py
+./.venv/Scripts/python.exe scripts/passkey_browser_validation.py
+./.venv/Scripts/python.exe scripts/transparency_browser_validation.py
+./.venv/Scripts/python.exe scripts/dashboard_browser_validation.py
+./.venv/Scripts/python.exe scripts/hero_browser_validation.py
+./.venv/Scripts/python.exe scripts/feature_atlas_browser_validation.py
+./.venv/Scripts/python.exe scripts/feature_atlas_mutation_check.py
+./.venv/Scripts/python.exe scripts/cipher_search_browser_validation.py
+./.venv/Scripts/python.exe scripts/cipher_search_demo.py
+./.venv/Scripts/python.exe scripts/cipher_search_mutation_check.py
 ```
 
-This release passed **64 automated tests**, plus browser checks of the new guided attack, percentage meters, partial recovery, replay candidates, frequency invariants, comparison cards, mode-specific keys, stale results, PDF download, authenticated shop recovery and a 390px viewport.
+Browser validation uses a disposable fictional database and random credentials. It validates report downloads, so retain the generated deliverables before running it. `scripts/initialize_database.py` performs additive initialization without resetting data. The receipt generator/evaluator is `scripts/evaluate_receipts.py`; `evaluate_database.py` generates/migrates 1,000 synthetic orders in a disposable SQLite database.
 
-`run_experiments.py` regenerates CSV, attack JSON, statistics, environment metadata and `sample-report.pdf` in `examples/results/`. Included files are actual measurements from the build environment. Re-run on your own computer before quoting timings. v2 comparison results replace the old seed-dependent experiment.
 
-## Source map
+## Deliverables
 
-| File | Responsibility |
-|---|---|
-| `app.py` | Flask routes, validation, auth and SQLite integration |
-| `cipherx/engine.py` | Reusable text and byte ciphers |
-| `cipherx/analysis.py` | Statistics, avalanche and benchmarking |
-| `cipherx/cryptanalysis.py` | Blinded frequency attack, synthetic evaluator and balanced comparison |
-| `cipherx/order_security.py` | Server-side local secrets and keyed record/reference checks |
-| `cipherx/reporting.py` | Key-free PDF export |
-| `static/lab.js` | Guided replay, accessible percentage meters and comparison views |
-| `static/app.js` | Shared application and shop/studio interactions |
-| `templates/index.html`, `static/style.css` | Responsive application interface |
-| `tests/`, `docs/`, `examples/` | Validation, architecture/viva guide and measured evidence |
+- `docs/ARCHITECTURE.md`, `SECURITY_AND_THREAT_MODEL.md`, baseline inventory and route inventory.
+- `datasets/receipts/manifest.json` and 200 fictional images.
+- `results/` measured CSV/JSON/XML and chart PNGs; `screenshots/` actual browser captures.
+- `requirements.txt`, `requirements-dev.txt`, environmental lock, setup/launch and reproducibility scripts.
 
-## Limits and local operation
+## Limits and scope
 
-Classical encryption is not appropriate protection for real customers. Use fictional data only. No payments are processed. Checkout accepts fictional addresses and fixed test card details only; full card numbers and CVVs are never retained. HMAC authenticates records and keyed references remove the exposed plaintext-hash oracle for **new** orders; HMAC does not make the underlying classical cipher modern encryption. The local secret files must remain private. Theft of the complete local filesystem is outside this demonstration's protection model.
+This is a local educational prototype, not a production payment platform. The host holds all role keys; passkeys protect sign-in, not those keys. Passkeys work on `http://localhost:5000` only until a domain, HTTPS and the `CIPHERX_PASSKEY_*` settings are configured. Users within each role share a recipient identity; courier assignment, per-person revocation and hardware key custody are not implemented. CipherSearch supports exact matches only, and its blind index reveals which records share a value; someone who steals both the database and `search-keys.json` can test guesses for low-entropy values such as phone numbers. Payload and wrapped-key fields are logically separate JSON, not physically separate stores. The real-primitive hybrid composition is application-specific and not independently reviewed or standardized.
 
-The server binds to loopback with debug off. Passwords are hashed; write requests require CSRF; queries are parameterized; the browser renders untrusted content as text. First-run admin setup assumes control of the computer. There is no production deployment, login-rate limiting, password-reset service or multiuser tenant isolation. The byte container's embedded unprotected SHA-256 remains a reference check, not authenticated encryption.
+Static-key HMAC logs are tamper-evident, not forward-secure. The checkpoint protects against contradictory database history relative to the preserved file, not a host attacker who controls keys and both stores; a crash may leave an older anchored prefix. HTTP localhost cookies omit Secure transport; an HTTPS deployment must enable Secure cookies. The implementation targets one local process, not distributed hosting.
 
-Still deferred: AI, browser extension, advanced hybrid cracking, AES-GCM comparison, history UI, systematic weakness sweeps, key-change avalanche and pixel correlation. The visualizer currently illustrates the first hybrid round. Benchmark spread/hardware-detail enhancements remain future work. See `docs/PROJECT_GUIDE.md` and `docs/UPGRADE.md`.
+OCR is tested on fictional English images only and confidence is heuristic. pHash false alarms on similar layouts are substantial. Receipt warnings never establish payment settlement or detect every edit. No provider is contacted and no real payment is processed.
+
+Existing supplied attack/key-recovery modules were preserved unchanged but not enhanced or executed. Eleven attack-related/attack-dependent tests and frequency-attack screenshots are excluded from validated scope. Historical midterm documents and `docs/MIDTERM_README.md` are retained as historical material; this README and the final report describe the current build.
+
+This public repository contains the application, synthetic demo data, technical documentation and saved evaluations. Private academic submission documents and document-generation helpers are not included. Live databases, private keys, session secrets, caches, virtual environments, and downloaded OCR runtimes are excluded.

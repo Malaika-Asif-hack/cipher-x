@@ -101,6 +101,7 @@ def client(tmp_path):
     app = create_app(
         {
             "TESTING": True,
+            "LEGACY_EDUCATIONAL_CHECKOUT": True,
             "DATABASE": str(tmp_path / "test.db"),
             "SECRET_KEY": "test-only",
         }

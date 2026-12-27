@@ -1,0 +1,13 @@
+{
+  "duration_ms": 4224.842599942349,
+  "envelopes": 4000,
+  "new_algorithm": "X25519-MLKEM768-HKDF-SHA256-AES256GCM-v1",
+  "orders": 1000,
+  "payload_unchanged": true,
+  "previous_algorithm": "X25519-HKDF-SHA256-AES256GCM-v1",
+  "verified": true,
+  "generated_orders": 1000,
+  "generation_ms": 1007.8715999843553,
+  "recovery_verified": 1000,
+  "audit_verified": true
+}
