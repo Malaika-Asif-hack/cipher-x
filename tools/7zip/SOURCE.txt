@@ -1,0 +1,4 @@
+Unmodified 7-Zip command-line extractor and library, copied from the local installed distribution.
+Upstream source and releases: https://www.7-zip.org/
+Source code downloads: https://www.7-zip.org/download.html
+License terms are retained in License.txt. This project uses the executable only to extract the pinned Tesseract runtime into its own tools directory; the Tesseract installer is not executed.
