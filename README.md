@@ -1,6 +1,6 @@
-# CIPHER-X 3.0
+# CIPHER-X 3.0 — Secure Digital Commerce & Cryptographic Security Platform
 
-Crypto-Agile, Tamper-Evident Secure Orders for Small Online Sellers
+Crypto-agile, tamper-evident secure orders for small online sellers.
 
 COMSATS University Islamabad — Introduction to Cybersecurity (CYC205)
 
