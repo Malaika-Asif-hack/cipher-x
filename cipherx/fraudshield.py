@@ -14,6 +14,8 @@ from PIL import Image, ImageOps
 
 
 def configure_ocr():
+    # Bound Tesseract threads by default to avoid oversubscription/timeouts on small hosts.
+    os.environ.setdefault("OMP_THREAD_LIMIT", "1")
     candidate = os.environ.get("CIPHERX_TESSERACT")
     local = Path(__file__).resolve().parents[1] / "tools" / "ocr" / "tesseract.exe"
     if candidate or local.exists():

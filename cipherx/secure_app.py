@@ -200,7 +200,13 @@ def install(app, products):
     @bp.get("/secure")
     def home():
         session.setdefault("csrf", secrets.token_hex(24))
-        return render_template("final.html", csrf=session["csrf"])
+        project_dir = Path(__file__).resolve().parents[1]
+        reports = [(name, label) for name, label in (
+            ("CIPHER-X_Final_Project_Report.docx", "Word report"),
+            ("CIPHER-X_Final_Project_Report.pdf", "PDF report"),
+            ("CIPHER-X_Viva_Preparation.docx", "Demonstration guide"),
+        ) if (project_dir / name).is_file()]
+        return render_template("final.html", csrf=session["csrf"], available_reports=reports)
 
     @bp.get("/api/v3/status")
     def status():
@@ -704,6 +710,8 @@ def install(app, products):
             "CIPHER-X_Viva_Preparation.docx",
         ):
             return send_from_directory(folder, name, as_attachment=True)
+        if name in ("ARCHITECTURE.md", "SECURITY_AND_THREAT_MODEL.md", "DEMONSTRATION_GUIDE.md"):
+            return send_from_directory(folder / "docs", name, as_attachment=True)
         if Path(name).suffix not in (".json", ".csv", ".png", ".xml"):
             return jsonify(error="Download not available"), 404
         return send_from_directory(folder / "results", name, as_attachment=True)

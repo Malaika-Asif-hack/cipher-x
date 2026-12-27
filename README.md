@@ -21,6 +21,21 @@ Open **http://localhost:5000/secure** (use the name `localhost`; passkeys do not
 
 Setup installs pinned Python dependencies in `.venv`. If local OCR is missing, it downloads the pinned Tesseract runtime and English model, verifies their SHA-256 values, and extracts them with the supplied licensed 7-Zip helper. It does not execute an installer or change a system installation. Internet access is required for first setup; OCR itself runs offline afterwards. You may instead set `CIPHERX_TESSERACT` to an independently installed executable.
 
+## Run on Linux
+
+The application was also launched using Python 3.12 and Chromium on Linux. Install Tesseract OCR with your operating system's package manager, then run:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python app.py
+```
+
+Open **http://localhost:5000/secure**. Set `CIPHERX_TESSERACT` if Tesseract is installed in a nonstandard location. The default OCR worker limit is one thread to prevent excessive resource use; it can be overridden with `OMP_THREAD_LIMIT`.
+
+The public repository exposes the system architecture, threat model, demonstration guide and measured evidence from the Reports & downloads screen. Private academic reports appear only if explicitly placed in the local project directory.
+
 ## Integrated behavior
 
 - Receipt triage uses SHA-256, 64-bit pHash/Hamming distance, local OCR, amount comparison and reused transaction IDs. Warnings are advisory; duplicates are consistently stored as flagged submissions.
