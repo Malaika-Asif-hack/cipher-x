@@ -1,0 +1,79 @@
+
+1. Place six fictional orders (each is sealed with AES-256-GCM)
+---------------------------------------------------------------
+   Ali Raza       -> order c67651cd7e98181d78c63b7f
+   Sara Khan      -> order c7088ee36af65f93c7576818
+   Bilal Ahmed    -> order a15bf7cb0cb9e2b0800bdf93
+   Hina Malik     -> order a2026e7f179073b0e86062a5
+   Omar Siddiqui  -> order a2a6a3f0c24fbab8e8aa44a7
+   Ayesha Noor    -> order ca1847ccbcb32704e1fede3b
+
+2. What the database holds for 'Ali Raza' (raw SQLite columns)
+--------------------------------------------------------------
+   modern_orders.delivery = {aad, nonce, ciphertext, envelopes}
+   nonce      : lYWl8zMU73lao8pb
+   ciphertext : BER4ySCPNl7NgKV8+aslajwLe7JUpldGW6fEX10GK/D+i8Z5KN2s15wPzO4Jfy9R...  (225 bytes)
+   roles able to open it: courier, owner
+
+   modern_search_index rows for that order (field, version, token, handle):
+   customer_name  v1  8795f2481a9cd0dba9c126eb6e0ff556...  23341214f84a6ff8
+   email          v1  0b1a4a43b9d633d61c565d20e8b6230f...  23341214f84a6ff8
+   order_id       v1  79b5c52b6dc0c9a1de3327f6dd15faaf...  23341214f84a6ff8
+   phone          v1  d114a3d46aaa248f65a0258ca5c1ccee...  23341214f84a6ff8
+
+3. Search by phone as the owner (typed differently from how it was stored)
+--------------------------------------------------------------------------
+   HTTP 200: 1 match, key v1
+   order c67651cd7e98181d78c63b7f  ->  Ali Raza / ali.raza@example.com
+   orders in database: 6; index lookups: 1; compartments decrypted: 1 (server-side counter: 1)
+PASS  the search returned exactly the right customer
+PASS  only 1 of 12 sealed records was decrypted
+PASS  a search with no match decrypts nothing
+PASS  name search ignores case and spacing
+PASS  matching is exact: a partial name finds nothing
+
+4. Roles are checked before anything is decrypted
+-------------------------------------------------
+PASS  courier may not search payment fields (403)
+PASS  accountant may not search customer fields (403)
+PASS  auditor may not search at all (403)
+PASS  courier finds an order by ID but is given only the delivery record
+PASS  accountant finds the wallet order and sees only the payment record
+
+5. Is any original value stored in plaintext in the blind-index table?
+----------------------------------------------------------------------
+   modern_search_index: 26 rows; modern_search_docs: 6 rows
+   50 sensitive values tested (names, phones, e-mails, transaction references, order IDs, address parts)
+   occurrences found in the blind-index table: 0
+   sample rows:  customer_name:cfae4b780373.. | email:8c223d9c24f9.. | order_id:6947531ba781.. | phone:7ffffc663443..
+PASS  no sensitive value appears anywhere in modern_search_index
+PASS  every token is a 64-character HMAC-SHA256 hex digest
+PASS  handles are random 16-hex values, not order IDs
+   customer values readable in the whole SQLite file: 0 (order IDs are the row keys, so they are visible there by design)
+PASS  no name, phone, e-mail, reference or address is readable anywhere in the SQLite file
+PASS  the stored phone token equals HMAC-SHA256(derived key, '03001234567')
+   search key: search-keys.json (separate file, mode 0o600), version 1, key id 2960907b6a9f
+PASS  the search key is not stored in the database file
+
+6. Audit trail: what was recorded about those searches
+------------------------------------------------------
+   cipher search                      role=owner      resource=field:phone
+   cipher search opened: delivery     role=owner      resource=c67651cd7e98181d78c63b7f
+   cipher search                      role=owner      resource=field:customer_name
+   cipher search                      role=owner      resource=field:customer_name
+   cipher search opened: delivery     role=owner      resource=ca1847ccbcb32704e1fede3b
+   cipher search                      role=owner      resource=field:customer_name
+   ... 12 cipher-search events in total; chain verification passed: True
+PASS  no search term appears in the audit trail
+PASS  no blind-index token appears in the audit trail
+PASS  the audit chain and independent checkpoint still verify
+
+7. Rotate the search key (owner): new key, every order re-indexed, old key destroyed
+------------------------------------------------------------------------------------
+   HTTP 200: v1 -> v2, 6 orders re-indexed, old key destroyed: True
+PASS  all index rows now belong to the new key version
+PASS  no old token survives the rotation
+PASS  the retired key material is gone from the key file
+PASS  search keeps working after the rotation (same customer found)
+
+23/23 checks passed

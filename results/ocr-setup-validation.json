@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "method": "isolated project-local extraction with pinned installer and model SHA-256 checks",
+  "tesseract_version": "5.5.3.20260724",
+  "installer_executed": false,
+  "system_installation_changed": false
+}

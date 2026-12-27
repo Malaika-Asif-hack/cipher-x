@@ -1,0 +1,326 @@
+[
+  {
+    "file": "app.py",
+    "method": "GET",
+    "path": "/",
+    "handler": "index"
+  },
+  {
+    "file": "app.py",
+    "method": "GET",
+    "path": "/api/status",
+    "handler": "status"
+  },
+  {
+    "file": "app.py",
+    "method": "POST",
+    "path": "/api/setup",
+    "handler": "setup"
+  },
+  {
+    "file": "app.py",
+    "method": "POST",
+    "path": "/api/login",
+    "handler": "login"
+  },
+  {
+    "file": "app.py",
+    "method": "POST",
+    "path": "/api/logout",
+    "handler": "logout"
+  },
+  {
+    "file": "app.py",
+    "method": "POST",
+    "path": "/api/experiment",
+    "handler": "run"
+  },
+  {
+    "file": "app.py",
+    "method": "POST",
+    "path": "/api/verify-files",
+    "handler": "verify_files"
+  },
+  {
+    "file": "app.py",
+    "method": "POST",
+    "path": "/api/file",
+    "handler": "file"
+  },
+  {
+    "file": "app.py",
+    "method": "POST",
+    "path": "/api/order-settings",
+    "handler": "order_settings"
+  },
+  {
+    "file": "app.py",
+    "method": "POST",
+    "path": "/api/orders",
+    "handler": "order"
+  },
+  {
+    "file": "app.py",
+    "method": "POST",
+    "path": "/api/orders/<int:oid>/receipt/decrypt",
+    "handler": "recover_receipt"
+  },
+  {
+    "file": "app.py",
+    "method": "GET",
+    "path": "/api/orders",
+    "handler": "orders"
+  },
+  {
+    "file": "app.py",
+    "method": "POST",
+    "path": "/api/orders/<int:oid>/decrypt",
+    "handler": "decrypt_order"
+  },
+  {
+    "file": "app.py",
+    "method": "POST",
+    "path": "/api/orders/<int:oid>/payment-review",
+    "handler": "payment_review"
+  },
+  {
+    "file": "app.py",
+    "method": "POST",
+    "path": "/api/attack-demo",
+    "handler": "attack_demo"
+  },
+  {
+    "file": "app.py",
+    "method": "POST",
+    "path": "/api/attacks",
+    "handler": "attacks"
+  },
+  {
+    "file": "app.py",
+    "method": "POST",
+    "path": "/api/benchmark",
+    "handler": "bench"
+  },
+  {
+    "file": "app.py",
+    "method": "POST",
+    "path": "/api/report",
+    "handler": "report"
+  },
+  {
+    "file": "app.py",
+    "method": "POST",
+    "path": "/api/bytes",
+    "handler": "bytes_lab"
+  },
+  {
+    "file": "cipherx/secure_app.py",
+    "method": "GET",
+    "path": "/secure",
+    "handler": "home"
+  },
+  {
+    "file": "cipherx/secure_app.py",
+    "method": "GET",
+    "path": "/api/v3/status",
+    "handler": "status"
+  },
+  {
+    "file": "cipherx/secure_app.py",
+    "method": "POST",
+    "path": "/api/v3/setup",
+    "handler": "setup"
+  },
+  {
+    "file": "cipherx/secure_app.py",
+    "method": "POST",
+    "path": "/api/v3/login",
+    "handler": "login"
+  },
+  {
+    "file": "cipherx/secure_app.py",
+    "method": "POST",
+    "path": "/api/v3/logout",
+    "handler": "logout"
+  },
+  {
+    "file": "cipherx/secure_app.py",
+    "method": "POST",
+    "path": "/api/v3/users",
+    "handler": "users"
+  },
+  {
+    "file": "cipherx/secure_app.py",
+    "method": "POST",
+    "path": "/api/v3/orders",
+    "handler": "create"
+  },
+  {
+    "file": "cipherx/secure_app.py",
+    "method": "GET",
+    "path": "/api/v3/orders",
+    "handler": "orders"
+  },
+  {
+    "file": "cipherx/secure_app.py",
+    "method": "POST",
+    "path": "/api/v3/orders/<oid>/<compartment>",
+    "handler": "recover"
+  },
+  {
+    "file": "cipherx/secure_app.py",
+    "method": "POST",
+    "path": "/api/v3/orders/<oid>/status",
+    "handler": "update"
+  },
+  {
+    "file": "cipherx/secure_app.py",
+    "method": "GET",
+    "path": "/api/v3/fraudshield",
+    "handler": "fraud"
+  },
+  {
+    "file": "cipherx/secure_app.py",
+    "method": "POST",
+    "path": "/api/v3/migrate",
+    "handler": "migrate"
+  },
+  {
+    "file": "cipherx/secure_app.py",
+    "method": "GET",
+    "path": "/api/v3/audit",
+    "handler": "verify"
+  },
+  {
+    "file": "cipherx/secure_app.py",
+    "method": "GET",
+    "path": "/api/v3/keys",
+    "handler": "key_status"
+  },
+  {
+    "file": "cipherx/secure_app.py",
+    "method": "POST",
+    "path": "/api/v3/lab/aes",
+    "handler": "aes_demo"
+  },
+  {
+    "file": "cipherx/secure_app.py",
+    "method": "POST",
+    "path": "/api/v3/lab/audit",
+    "handler": "audit_demo"
+  },
+  {
+    "file": "cipherx/secure_app.py",
+    "method": "GET",
+    "path": "/api/v3/results",
+    "handler": "results"
+  },
+  {
+    "file": "cipherx/secure_app.py",
+    "method": "GET",
+    "path": "/downloads/<name>",
+    "handler": "downloads"
+  },
+  {
+    "file": "cipherx/cipher_search.py",
+    "method": "GET",
+    "path": "/api/v3/search/status",
+    "handler": "cipher_search_status"
+  },
+  {
+    "file": "cipherx/cipher_search.py",
+    "method": "POST",
+    "path": "/api/v3/search",
+    "handler": "cipher_search"
+  },
+  {
+    "file": "cipherx/cipher_search.py",
+    "method": "POST",
+    "path": "/api/v3/search/migrate",
+    "handler": "cipher_search_migrate"
+  },
+  {
+    "file": "cipherx/cipher_search.py",
+    "method": "POST",
+    "path": "/api/v3/search/rotate",
+    "handler": "cipher_search_rotate"
+  },
+  {
+    "file": "cipherx/passkeys.py",
+    "method": "GET",
+    "path": "/api/v3/passkeys",
+    "handler": "my_passkeys"
+  },
+  {
+    "file": "cipherx/passkeys.py",
+    "method": "GET",
+    "path": "/api/v3/passkeys/users",
+    "handler": "overview"
+  },
+  {
+    "file": "cipherx/passkeys.py",
+    "method": "POST",
+    "path": "/api/v3/passkeys/register/begin",
+    "handler": "register_begin"
+  },
+  {
+    "file": "cipherx/passkeys.py",
+    "method": "POST",
+    "path": "/api/v3/passkeys/register/complete",
+    "handler": "register_complete"
+  },
+  {
+    "file": "cipherx/passkeys.py",
+    "method": "POST",
+    "path": "/api/v3/passkeys/login/begin",
+    "handler": "login_begin"
+  },
+  {
+    "file": "cipherx/passkeys.py",
+    "method": "POST",
+    "path": "/api/v3/passkeys/login/complete",
+    "handler": "login_complete"
+  },
+  {
+    "file": "cipherx/passkeys.py",
+    "method": "POST",
+    "path": "/api/v3/passkeys/remove",
+    "handler": "remove"
+  },
+  {
+    "file": "cipherx/passkeys.py",
+    "method": "POST",
+    "path": "/api/v3/passkeys/policy",
+    "handler": "policy"
+  },
+  {
+    "file": "cipherx/passkeys.py",
+    "method": "POST",
+    "path": "/api/v3/passkeys/revoke",
+    "handler": "revoke"
+  },
+  {
+    "file": "cipherx/transparency.py",
+    "method": "GET",
+    "path": "/api/v3/transparency/checkpoint",
+    "handler": "current_checkpoint"
+  },
+  {
+    "file": "cipherx/transparency.py",
+    "method": "GET",
+    "path": "/api/v3/transparency/inclusion/<int:sequence>",
+    "handler": "inclusion"
+  },
+  {
+    "file": "cipherx/transparency.py",
+    "method": "GET",
+    "path": "/api/v3/transparency/consistency/<int:first>",
+    "handler": "consistency"
+  },
+  {
+    "file": "cipherx/transparency.py",
+    "method": "POST",
+    "path": "/api/v3/lab/transparency",
+    "handler": "lab_transparency"
+  }
+]

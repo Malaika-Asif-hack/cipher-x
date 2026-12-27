@@ -1,14 +1,15 @@
-# Local environments and generated files
 .venv/
 __pycache__/
-*.py[cod]
 .pytest_cache/
-.env
-.env.*
-.DS_Store
 instance/*
 !instance/.gitkeep
-*.sqlite3
-*.sqlite3-*
-*.key
-order-secrets.json
+.env
+
+tmp/
+.ruff_cache/
+tools/ocr/
+tools/downloads/
+tools/*installer.exe
+
+# CipherSearch blind-index keys (secret; never commit or package)
+search-keys.json*

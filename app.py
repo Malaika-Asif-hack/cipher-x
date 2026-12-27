@@ -321,6 +321,8 @@ def create_app(test_config=None):
 
     @app.post("/api/orders")
     def order():
+        if not app.config.get('LEGACY_EDUCATIONAL_CHECKOUT', False):
+            return app.view_functions['secure.create']()
         d = json_body()
         items = d.get("items", [])
         if not isinstance(items, list) or not items or len(items) > 20:
@@ -726,11 +728,13 @@ def create_app(test_config=None):
             processing_ms=(perf_counter() - start) * 1000,
         )
 
+    from cipherx.secure_app import install
+    install(app, PRODUCTS)
     return app
 
 
 if __name__ == "__main__":
     print(
-        "CIPHER-X: open http://127.0.0.1:5000 in your browser. Local demonstration only."
+        "CIPHER-X: open http://localhost:5000 in your browser. Local demonstration only."
     )
     create_app().run(host="127.0.0.1", port=5000, debug=False)

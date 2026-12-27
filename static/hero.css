@@ -1,0 +1,165 @@
+/*
+  Animated hero banner on the classical page (`/`): the first thing on the page,
+  across the whole width, with the dotted world map in the middle.
+  The markup is the inline SVG inside `.hero-scene` in templates/index.html;
+  the dotted map comes from static/hero-map-*.svg (see scripts/build_hero_map.mjs).
+
+  Everything here is decoration. No number, place or packet in it is measured
+  or live. The letter-frequency bars use the usual English letter frequencies
+  for A to P, and the flat bars show what a polyalphabetic cipher approaches.
+
+  Only transform and opacity are animated, plus stroke-dashoffset on a few
+  short paths, so the scene is cheap to draw. With prefers-reduced-motion the
+  scene is a still picture (see the last block).
+*/
+.hero-scene{
+  position:relative;min-width:0;overflow:hidden;
+  border:1px solid #1d4a3a;border-radius:16px;
+  background:radial-gradient(120% 90% at 72% 0%,#0f2b22 0%,#08150f 52%,#050d0a 100%);
+  box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 44px rgba(0,255,136,.09),inset 0 0 0 1px rgba(0,255,136,.05);
+  margin:0 0 22px;
+  transition:box-shadow .6s;
+  animation:hs-enter .9s cubic-bezier(.2,.7,.2,1) backwards;
+}
+.hero-scene:hover{box-shadow:0 28px 70px rgba(0,0,0,.55),0 0 60px rgba(0,255,136,.16),inset 0 0 0 1px rgba(0,255,136,.09)}
+.hero-scene svg{display:block;width:100%;height:auto;max-height:520px;margin:0 auto}
+
+/* The page keeps a real heading for screen readers; the banner replaces the big visible one. */
+.hs-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;
+  clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+
+/* text */
+.hs-lbl{font:600 7px/1 Inter,system-ui,sans-serif;letter-spacing:1.5px;fill:#9db7ad}
+.hs-head{font-size:10px;letter-spacing:2.2px}
+.hs-note{fill:#a2b5ac}
+.hs-mono{font:600 15px/1 ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace;letter-spacing:1.5px}
+.hs-plain{fill:#f1f7f4}
+.hs-cipher{fill:#69ffb4}
+
+/* shared strokes */
+.hs-glassline{stroke:#1f5642;stroke-width:1}
+.hs-device{stroke:#3a8a6c;stroke-width:1.3;stroke-linejoin:round}
+.hs-chip{stroke:#1f5642;stroke-width:1}
+.hs-notch,.hs-slots{stroke:#3a8a6c;stroke-width:1.4;stroke-linecap:round;fill:none}
+.hs-lock{fill:none;stroke:#69ffb4;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hs-down{fill:none;stroke:#69ffb4;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.hs-base{stroke:#2a6a53;stroke-width:1}
+.hs-live{fill:#00e676;filter:drop-shadow(0 0 4px rgba(0,230,118,.9));animation:hs-beat 2.4s ease-in-out infinite}
+
+/* map: arcs, packets, nodes */
+.hs-arc{stroke:#1fbf7a;stroke-opacity:.32;stroke-width:1}
+.hs-pkt{stroke:#9bffcf;stroke-width:2.4;stroke-dasharray:7 200;stroke-dashoffset:7;
+  filter:drop-shadow(0 0 3px #00ff88);animation:hs-flow 4s linear infinite}
+.hs-pkt:nth-of-type(11){animation-duration:3.4s;animation-delay:-.4s}
+.hs-pkt:nth-of-type(12){animation-duration:4.6s;animation-delay:-2.2s}
+.hs-pkt:nth-of-type(13){animation-duration:4.2s;animation-delay:-1.1s}
+.hs-pkt:nth-of-type(14){animation-duration:4.8s;animation-delay:-3.6s}
+.hs-pkt:nth-of-type(15){animation-duration:4.4s;animation-delay:-.9s}
+.hs-pkt:nth-of-type(16){animation-duration:3.8s;animation-delay:-2.7s}
+.hs-pkt:nth-of-type(17){animation-duration:5.2s;animation-delay:-1.6s}
+.hs-pkt:nth-of-type(18){animation-duration:4.1s;animation-delay:-3.1s}
+.hs-pkt:nth-of-type(19){animation-duration:4.9s;animation-delay:-.2s}
+.hs-pkt:nth-of-type(20){animation-duration:3.6s;animation-delay:-2.5s}
+
+.hs-core{fill:#00ff88;filter:drop-shadow(0 0 4px rgba(0,255,136,.85))}
+.hs-core-home{fill:#69ffb4}
+.hs-ring{fill:none;stroke:#00ff88;stroke-width:1;transform-box:fill-box;transform-origin:center;animation:hs-pulse 3s ease-out infinite}
+.hs-ring-2{animation-delay:-1.5s}
+.hs-ring-home{stroke:#69ffb4;stroke-width:1.4;animation-duration:2.4s}
+.hs-ring-home.hs-ring-2{animation-delay:-1.2s}
+
+.hs-glow{opacity:.05;animation:hs-twinkle 5s ease-in-out infinite}
+.hs-glow-b{animation-delay:-2.5s}
+.hs-scan{animation:hs-scan 7s linear infinite}
+
+/* floating devices and cards */
+.hs-float{animation:hs-float 6s ease-in-out infinite}
+.hs-float-b{animation-duration:7.5s;animation-delay:-2s}
+
+/* frequency chart: plaintext spikes -> flat ciphertext, 9 s loop */
+.hs-bar{fill:#00e676;transform-box:fill-box;transform-origin:50% 100%;
+  transform:scaleY(var(--p,.5));animation:hs-bars 9s ease-in-out infinite}
+.hs-bar:nth-child(1){--p:.643;--c:.339}
+.hs-bar:nth-child(2){--p:.118;--c:.304}
+.hs-bar:nth-child(3){--p:.22;--c:.357}
+.hs-bar:nth-child(4){--p:.339;--c:.321}
+.hs-bar:nth-child(5){--p:1;--c:.286}
+.hs-bar:nth-child(6){--p:.173;--c:.339}
+.hs-bar:nth-child(7){--p:.157;--c:.375}
+.hs-bar:nth-child(8){--p:.482;--c:.304}
+.hs-bar:nth-child(9){--p:.554;--c:.321}
+.hs-bar:nth-child(10){--p:.02;--c:.357}
+.hs-bar:nth-child(11){--p:.061;--c:.286}
+.hs-bar:nth-child(12){--p:.314;--c:.339}
+.hs-bar:nth-child(13){--p:.189;--c:.321}
+.hs-bar:nth-child(14){--p:.527;--c:.304}
+.hs-bar:nth-child(15){--p:.589;--c:.357}
+.hs-bar:nth-child(16){--p:.15;--c:.321}
+.hs-state-plain{animation:hs-state-plain 9s ease-in-out infinite}
+.hs-state-cipher{opacity:0;fill:#69ffb4;animation:hs-state-cipher 9s ease-in-out infinite}
+
+/* phone chart */
+.hs-chart-axis{fill:none;stroke:#2a6a53;stroke-width:1}
+.hs-chart-line{fill:none;stroke:#69ffb4;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:100;stroke-dashoffset:100;animation:hs-draw 6s ease-in-out infinite}
+
+/* flow between laptop, message and server */
+.hs-flow-line{fill:none;stroke:#2a6a53;stroke-width:1.2;stroke-dasharray:3 3}
+.hs-flow-pkt{fill:none;stroke:#9bffcf;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:12 200;stroke-dashoffset:12;
+  filter:drop-shadow(0 0 3px #00ff88);animation:hs-flow 2.2s linear infinite}
+.hs-flow-pkt-2{animation-delay:-1.1s}
+.hs-type-rect{transform-box:fill-box;transform-origin:0 50%;animation:hs-type 9s ease-in-out infinite}
+
+/* server lights */
+.hs-led{fill:#00e676;animation:hs-led 1.8s steps(1,end) infinite}
+.hs-led-2{animation-delay:-.6s}
+.hs-led-3{animation-delay:-1.2s;fill:#69ffb4}
+
+@keyframes hs-enter{from{opacity:0;transform:translateY(18px)}}
+@keyframes hs-flow{from{stroke-dashoffset:7}to{stroke-dashoffset:-100}}
+@keyframes hs-pulse{0%{transform:scale(1);opacity:.85}100%{transform:scale(4.6);opacity:0}}
+@keyframes hs-twinkle{0%,100%{opacity:.05}50%{opacity:1}}
+@keyframes hs-scan{from{transform:translateX(0)}to{transform:translateX(720px)}}
+@keyframes hs-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.5px)}}
+@keyframes hs-beat{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes hs-led{0%{opacity:1}50%{opacity:.2}}
+@keyframes hs-draw{0%{stroke-dashoffset:100;opacity:1}55%,80%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes hs-bars{
+  0%,32%{transform:scaleY(var(--p))}
+  48%,86%{transform:scaleY(var(--c))}
+  100%{transform:scaleY(var(--p))}
+}
+@keyframes hs-state-plain{0%,30%{opacity:1}38%,88%{opacity:0}96%,100%{opacity:1}}
+@keyframes hs-state-cipher{0%,30%{opacity:0}38%,88%{opacity:1}96%,100%{opacity:0}}
+@keyframes hs-type{0%,10%{transform:scaleX(0)}34%,88%{transform:scaleX(1)}96%,100%{transform:scaleX(0)}}
+
+/* Phones and small tablets: show the middle of the banner (map and encrypted message) at a readable size. */
+@media (max-width:900px){
+  .hero-scene svg{width:auto;max-width:none;max-height:none;height:min(92vw,400px);min-height:260px;
+    position:relative;left:50%;transform:translateX(-50%)}
+}
+
+/* A still picture for people who ask their system for less motion. */
+@media (prefers-reduced-motion:reduce){
+  .hero-scene,.hero-scene *{animation:none!important;transition:none!important}
+  .hs-pkt,.hs-flow-pkt,.hs-scan{display:none}
+  .hs-glow{opacity:.45}
+  .hs-ring{opacity:.35;transform:scale(2)}
+  .hs-chart-line{stroke-dashoffset:0}
+  .hs-type-rect{transform:scaleX(1)}
+  .hs-state-cipher{opacity:0}
+}
+
+/* Overview: what CIPHER-X 3.0 is built from. Six facts in a 3 x 2 grid; a 1px gap over the line colour draws the dividers,
+   so the grid can reflow to 2 columns and 1 column without any border rules. */
+.overview-heading{margin:4px 0 12px}
+.overview-metrics{gap:1px;background:var(--line);overflow:hidden;margin:0 0 25px}
+.overview-metrics>div{background:#070e0b;border:0;padding:20px 24px}
+.overview-metrics strong{font-size:24px;margin:7px 0 4px;overflow-wrap:anywhere}
+.overview-metrics small{display:block;font-size:11px;line-height:1.45}
+@media (max-width:1100px){.overview-metrics{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:650px){
+  .overview-metrics{grid-template-columns:1fr}
+  .overview-metrics>div{display:block;padding:16px 18px}
+  .overview-metrics strong{grid-column:auto;grid-row:auto;font-size:21px}
+}
